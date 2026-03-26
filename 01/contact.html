@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Kahori Yotsumoto</title>
+    <style>
+        /* --- 共通設定 --- */
+        :root {
+            --bg-color: #999999;
+            --side-bg: #a6a6a6;
+            --text-color: #ffffff;
+            --line-color: rgb(255, 255, 255);
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        /* 背景装飾 */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            width: 15%;
+            height: 100%;
+            background-color: var(--side-bg);
+            z-index: -1;
+        }
+        body::before { left: 0; }
+        body::after { right: 0; }
+
+        /* 全体レイアウト */
+        .section {
+            padding: 80px 15%; /* 上下の余白を少し詰めました */
+            min-height: auto;   /* 必要な分だけの高さにします */
+            box-sizing: border-box;
+        }
+
+        /* 縦書きテキスト */
+        .vertical-text {
+            position: fixed;
+            left: 2%;
+            top: 50%;
+            transform: rotate(-90deg) translateX(-50%);
+            transform-origin: left center;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            color: var(--text-color);
+            z-index: 10;
+        }
+
+        
+
+/* ナビゲーション */
+        .nav-menu {
+            position: absolute;
+            right: 5%;
+            top: 15%;
+            text-align: left;
+            color: #ffffff;
+            z-index: 20;
+        }
+        .nav-menu ul {
+            list-style: none;
+            border-left: 1px solid var(--line-color);
+            padding-left: 20px;
+            margin: 0;
+        }
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+        .nav-menu a:hover { opacity: 0.6; }
+
+        /* コンテンツエリア */
+        #contact {
+            padding: 150px 15% 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            max-width: 1000px; /* フォームを大きくするために少し広げました */
+            margin-left: 0;
+            margin-right: 0;
+
+        }
+
+        .contact-header {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin-bottom: 80px;
+            padding-left: 20px;
+        }
+        .contact-header h2 {
+            font-size: 2.5rem;
+            font-weight: 100;
+            margin: 0;
+            opacity: 0.8;
+        }
+        .contact-header .subtitle {
+            letter-spacing: 0.5em;
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+        
+
+        /* --- フォーム設定：PC版を大きく --- */
+        .contact-form {
+            width: 100%;
+            max-width: 700px; /* ここを大きくしました */
+            padding-left: 20px;
+        }
+        .form-group {
+            margin-bottom: 40px;
+        }
+        .form-group label {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+        .form-group label span {
+            background: #000;
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            margin-left: 12px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 20px; /* 入力欄をゆったりと */
+            border: 2px solid transparent;
+            background-color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #333;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-group textarea {
+            min-height: 250px;
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #000;
+        }
+
+        .submit-btn {
+            display: block;
+            margin: 60px auto 0;
+            background-color: #000;
+            color: #fff;
+            padding: 18px 100px;
+            border: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+
+        /* フッター */
+        .footer {
+            padding: 100px 0 50px;
+            margin-top: 100px;
+        }
+
+        .footer-nav{
+            padding-left: 20px;
+        }
+        .footer-nav a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            width: 120px;
+            border-bottom: 1px solid var(--line-color);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+        }
+        .privacy {
+            border-top: 1px solid #000;
+            margin-top: 40px;
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #333;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            body::before, body::after { display: none; }
+            .section, .hero, .footer {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        }
+
+        .hero {
+        height: auto;
+        min-height: 20vh;
+        padding-top: 80px;
+        flex-direction: column;
+        }
+
+        .vertical-text {
+        position: static;
+        transform: none;
+        writing-mode: horizontal-tb;
+        margin-bottom: 40px;
+        font-size: 1.2rem;
+        }
+        #contact { padding: 100px 20px 0; }
+        .nav-menu { position: static; margin-bottom: 40px;width: 100%; }
+        .nav-menu ul { display: flex; flex-wrap: wrap; gap: 15px; padding-left: 15px;  }
+            
+        .contact-header h2 { font-size: 2rem; }
+        .contact-form {
+            max-width: 400px; /* ここを大きくしました */
+            padding-left: 20px;
+        }
+        .submit-btn { width: 100%; padding: 15px 0; }
+        }
+
+
+    </style>
+    </head>
+    <body>
+    <header class="hero">
+    <div class="side-bar left">
+        <p class="vertical-text">Kahori Yotsumoto Portfolio.</p>
+    </div>
+
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="index.html">Home.</a></li>
+            <li><a href="About.html">About.</a></li>
+            <li><a href="portfolio.html">Portfolio.</a></li>
+            <li><a href="contact.html">Contact.</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-header">
+                <h2>Contact.</h2>
+                <p class="subtitle">お問い合わせ</p>
+            </div>
+
+            <form class="contact-form" action="https://formspree.io/f/xqeypqoj" method="POST">
+                <div class="form-group">
+                    <label>氏名<span>必須</span></label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>メールアドレス<span>必須</span></label>
+                    <input type="email" name="_replyto" required>
+                </div>
+                <div class="form-group">
+                    <label>お問い合わせ内容<span>必須</span></label>
+                    <textarea name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">送信する</button>
+            </form>
+
+            <footer class="footer">
+                <nav class="footer-nav">
+                    <a href="index.html">Home.</a>
+                    <a href="About.html">About.</a>
+                    <a href="portfolio.html">Portfolio.</a>
+                    <a href="contact.html">Contact.</a>
+                </nav>
+                <p class="privacy">プライバシーポリシー</p>
+                <p class="copyright">&copy; 2026 Kahori Yotsumoto.</p>
+            </footer>
+        </div>
+    </section>
+
+</body>
+</html>

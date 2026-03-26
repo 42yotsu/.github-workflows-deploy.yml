@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio.</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        
+        
+        :root {
+            --bg-color: #999999;
+            --side-bg: #a6a6a6;
+            --text-color: #ffffff;
+            --line-color: rgb(255, 255, 255);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        /* 左右の背景装飾 */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            width: 15%;
+            height: 100%;
+            background-color: var(--side-bg);
+            z-index: -1;
+        }
+        body::before { left: 0; }
+        body::after { right: 0; }
+
+        
+        
+     /* About. などの見出しを極細にする */
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 200; /* 数字が小さいほど細くなります（300がおすすめ） */
+            margin-bottom: 40px;
+            font-family: 'Inter', sans-serif; /* 英語フォントを優先適用 */
+        }
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 200; /* 数字が小さいほど細くなります（300がおすすめ） */
+            margin-bottom: 40px;
+            font-family: 'Inter', sans-serif; /* 英語フォントを優先適用 */
+        }
+
+        .section {
+            min-height: auto;
+            box-sizing: border-box;
+            padding:100px 15% ;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto; /* 常に中央に配置 */
+        }
+
+        .vertical-text {
+            position: fixed;
+            left: 2%;
+            top: 50%;
+            transform: rotate(-90deg) translateX(-50%);
+            transform-origin: left center;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-align: center;
+            
+        }
+
+        /* ヒーローエリア */
+        .hero {
+            position: relative;
+            display: flex;
+            
+        }
+
+        .nav-menu {
+            position: absolute;
+            right: 5%;
+            padding-top: 15%;
+            text-align: left;
+            z-index: 20;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            border-left: 1px solid var(--line-color);
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+        .nav-menu a:hover { opacity: 0.6; }
+
+        .work-header-h2{
+            margin-bottom: 0;
+        }
+        
+        .work-header-h3{
+            font-size: 2rem;
+            font-weight: 200; /* 数字が小さいほど細くなります（300がおすすめ） */
+            margin-top: 0;
+            margin-bottom: 40px;
+            font-family: 'Inter', sans-serif; /* 英語フォントを優先適用 */
+        }
+
+        .work-num {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 200;
+            color: #000000;
+        }
+
+        /* 1. アコーディオンと画像の下端を揃える */
+        .detail-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end; /* ここで下端を揃える */
+            gap: 80px;
+            margin-top: 60px;
+            width: 100%;
+        }
+
+/* 2. アコーディオンの最後（感想）の下線を画像の下端に吸着させる */
+        .detail-info {
+            flex: 0 0 400px;
+            padding: 0;
+            margin-bottom: 0; /* 下のマージンをリセット */
+        }
+
+/* 最後のdetailsタグの下にある余白を消して、線を一番下に持ってくる */
+        .detail-info details:last-child {
+            margin-bottom: 0;
+        }
+
+/* 3. 画像の下にできる謎の隙間（3pxほど）を完全に消す */
+       /* 画像を縦に並べるための設定 */
+        .img-vertical {
+            display: flex;
+            flex-direction: column; /* 縦に並べる */
+            gap: 20px;             /* 画像と画像の間の隙間 */
+            align-items: flex-end;  /* 右側に揃える（PC版） */
+        }
+
+/* 3枚目（火山飯店）の画像サイズを2枚並びに合わせて調整 */
+        .work-detail:nth-of-type(3) .detail-visual img {
+            max-width: 400px; /* 2枚並ぶので、少し小さめにするとバランスが良いです */
+            width: 100%;
+            height: auto;
+        }
+
+
+
+/* 4. 作品ごとの右端揃えとサイズ（前回の内容も維持） */
+        .detail-visual {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        details {
+            border-bottom: 0.5px solid rgb(255, 255, 255);
+            margin-bottom: 10px;
+        }
+
+        
+        summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 15px 0;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+
+        summary::after {
+            content: '∨';
+            font-size: 0.7rem;
+            transition: transform 0.3s;
+        }
+
+        details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .details-content {
+            padding-bottom: 20px;
+            font-size: 0.85rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: rgb(255, 255, 255);
+        }
+
+
+        .work-detail-section{
+            padding: 150px 10%; /* 上下の余白を広げてセクションを独立させる */
+        }
+
+        /* --- 1枚目：チラシの設定 --- */
+        .work-detail:nth-of-type(1) .detail-visual img {
+            width: 100%;
+            max-width: 500px; /* チラシのサイズ */
+            height: auto;
+            display: block;
+        }
+
+        /* --- 2枚目：名刺の設定（修正版） --- */
+        .work-detail:nth-of-type(2) .detail-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center; /* これを中央寄せに変更 */
+            align-items: center;    /* 縦方向も中央にしたい場合は追加 */
+        }
+
+        .work-detail:nth-of-type(2) .detail-visual img {
+            width: 100%;
+            max-width:300px; /* 前回の修正サイズを維持 */
+            height: auto;
+            display: block;
+            margin: 0 auto; /* 念のためmarginでも中央寄せ */
+        } 
+
+/* 3枚目（火山飯店）※PC版を見せたいなら少し大きめがおすすめ */
+        .work-detail:nth-of-type(3) .detail-visual img {
+            max-width: 450px;
+        }
+
+/* 4枚目（パッケージ） */
+        .work-detail:nth-of-type(2) .detail-visual img,
+        .work-detail:nth-of-type(4) .detail-visual img {
+            width: 100%;
+            max-width: 280px; /* 名刺と同じ横幅に制限 */
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+/* 5枚目（Webデザイン：このサイト自身） */
+    .work-detail:nth-of-type(5) .detail-visual img {
+           max-width: 500px;
+        }
+
+    .detail-visual img {
+            width: 100%;
+            /* max-width: 500px; ここの記述は各nth-of-typeで上書きされるため不要ですが、一応残すならここ */
+            height: auto;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            display: block; /* 下の隙間を消す */
+        }
+
+    .detail-visual img:hover { opacity: 0.8; }
+
+        /* モーダル */
+    .modal {
+            display: none; 
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+        }
+
+    .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            animation: zoom 0.3s;
+        }
+
+    @keyframes zoom {
+            from {transform: scale(0.7); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+    .close {
+            position: absolute;
+            top: 30px; right: 50px;
+            color: #fff; font-size: 40px;
+            cursor: pointer;
+        }
+
+/* フッター */
+    .footer {
+            padding: 150px 15% 100px;
+            text-align: left; /* Figmaの画像に基づき左寄せに */
+        }
+    .footer-nav{
+            padding-left: 20px;
+        }
+
+    .footer-nav a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            width: 120px;
+            border-bottom: 1px solid var(--line-color);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+        }
+
+    .privacy, .copyright {
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+    .privacy {
+            border-top: 1px solid #000000;
+            margin-top: 40px;
+            padding-top: 30px;
+            color: #000000;
+        }
+
+    .copyright {
+            margin-top: 10px;
+            color: #333333;
+        }
+    
+/* ==========================================
+   レスポンシブ対応（一番下に配置）
+   ========================================== */
+    @media (max-width: 768px) {
+    body::before, body::after {
+        display: none;
+    }
+
+    .section, .hero, .footer {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .hero {
+        height: auto;
+        padding-top: 80px;
+        flex-direction: column;
+        
+    }
+
+    .vertical-text {
+        position: static;
+        transform: none;
+        writing-mode: horizontal-tb;
+        margin-bottom: 40px;
+        font-size: 1.2rem;
+    }
+
+    .nav-menu { 
+        position: static; 
+        margin-bottom: 40px;
+        width: 100%; }
+    
+    
+    .nav-menu ul { 
+        display: flex; 
+        flex-wrap: wrap; 
+        gap: 15px; 
+        padding-left: 15px;  }
+
+    .flex {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+
+    .image-content img {
+        flex: none;
+        height: 200px;
+    }
+    
+    .detail-flex {
+        flex-direction: column-reverse; /* 下にある画像を上（タイトルの直後）に持ってくる */
+        gap: 30px; /* 隙間をスマホ用に調整 */
+        margin-top: 30px;
+        align-items: center; /* 画像を中央寄せに */
+    }
+
+    .detail-info {
+        flex: none;
+        width: 100%; /* 説明文を横幅いっぱいに */
+    }
+
+    .detail-visual {
+        width: 100%;
+        justify-content: center; /* 画像を中央寄せ */
+        margin-bottom: 20px; /* 下の説明文との間に少し余白を作る */
+    }
+
+    /* スマホでは画像サイズを少し大きめに見せる */
+    .detail-visual img {
+        max-width: 100% !important; /* PC版のサイズ制限を解除 */
+        width: 90%; /* 画面の9割くらいの幅で表示 */
+        margin: 0 auto;
+    }
+
+    /* タイトル周りの微調整 */
+    .work-header {
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+
+    .project {
+        flex-direction: column;
+        margin-bottom: 80px;
+    }
+
+    .flex-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .img-block {
+        justify-content: center;
+    }
+
+    .scroll-hint {
+        display: none; /* スマホではスクロール指示を隠すことが多いです */
+    }
+    
+
+    .footer {
+        padding-top: 60px;
+    }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+    <header class="hero">
+        <header class="side-bar left">
+            <p class="vertical-text">Kahori Yotsumoto Portfolio.</p>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Home.</a></li>
+                <li><a href="About.html">About.</a></li>
+                <li><a href="portfolio.html">Portfolio.</a></li>
+                <li><a href="contact.html">Contact.</a></li>
+            </ul>
+        </nav>
+    </header>
+    </header>
+
+    <section class="work-detail section">
+        <div class="container">
+            <div class="work-header">
+                <h2>Portfolio.</h2>
+                <section id="work-flyer">
+                <span class="work-num">01.</span>
+                <h3>工務店の展示場案内チラシ</h3>
+                </section>
+            </div>
+
+            <div class="detail-flex">
+                <div class="detail-info">
+                    <details name="work01">
+                        <summary>概要</summary>
+                        <div class="details-content">
+                            <p>架空の工務店の新築住宅展示場見学会の案内チラシを作成しました。</p>
+                        </div>
+                    </details>
+                    <details name="work01">
+                        <summary>ターゲット</summary>
+                        <div class="details-content">
+                            <p>新築住宅購入を検討中の30代夫婦または家族。</p>
+                        </div>
+                    </details>
+                    <details name="work01">
+                        <summary>制作期間</summary>
+                        <div class="details-content">
+                            <p>3時間</p>
+                        </div>
+                    </details>
+                    <details name="work01">
+                        <summary>デザイン</summary>
+                        <div class="details-content">
+                            <p>清潔感・信頼感を表したい。</p>
+                        </div>
+                    </details>
+                    <details name="work01">
+                        <summary>使用ツール</summary>
+                        <div class="details-content">
+                            <p>Illustrator/photoshop</p>
+                        </div>
+                    </details>
+                    <details name="work01">
+                        <summary>課題</summary>
+                        <div class="details-content">
+                            <p>賃貸、マンションに負けないような新築住宅の良さを伝える。</p>
+                        </div>
+                    </details>
+                    <details name="work01">
+                        <summary>感想</summary>
+                        <div class="details-content">
+                            <p>前職の建築業界の経験を活かせた内容になりました。写真はあえて一枚で構成しました。</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="detail-visual">
+                    <img src="photos/2026-03-03 18.10.58.png" alt="工務店チラシ" onclick="openModal(this)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="work-detail section">
+        <div class="container">
+            <div class="work-header">
+                <section id="work-card">
+                <span class="work-num">02.</span>
+                <h3>名刺(ロゴデザイン)</h3>
+                </section>
+            </div>
+
+            <div class="detail-flex">
+                <div class="detail-info">
+                    <details name="work02">
+                        <summary>概要</summary>
+                        <div class="details-content">
+                            <p>ロゴデザインをメインとして名刺作成をしました。</p>
+                        </div>
+                    </details>
+                    <details name="work02">
+                        <summary>ターゲット</summary>
+                        <div class="details-content">
+                            <p>これから出会う方々。</p>
+                        </div>
+                    </details>
+                    <details name="work02">
+                        <summary>制作期間</summary>
+                        <div class="details-content">
+                            <p>1.5時間</p>
+                        </div>
+                    </details>
+                    <details name="work02">
+                        <summary>デザイン</summary>
+                        <div class="details-content">
+                            <p>かっこよさを表したい。42（よつもと）で会社名を表現。</p>
+                        </div>
+                    </details>
+                    <details name="work02">
+                        <summary>使用ツール</summary>
+                        <div class="details-content">
+                            <p>Illustrator/photoshop</p>
+                        </div>
+                    </details>
+                    <details name="work02">
+                        <summary>課題</summary>
+                        <div class="details-content">
+                            <p>統一感を出し、内容はシンプルに。わかりやすく伝える。</p>
+                        </div>
+                    </details>
+                    <details name="work02">
+                        <summary>感想</summary>
+                        <div class="details-content">
+                            <p>自分らしさとしてシンプルに、白黒で仕上げました。</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="detail-visual">
+                    <img src="photos/2026-02-17 20.42.37.png" alt="名刺" onclick="openModal(this)">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="work-detail section">
+        <div class="container">
+            <div class="work-header">
+                <section id="work-restaurant">
+                <span class="work-num">03.</span>
+                <h3>中華料理店ホームページ(火山飯店)<br>
+                &ショップカード</h3>
+                </section>
+            </div>
+
+            <div class="detail-flex">
+                <div class="detail-info">
+                    <details name="work03">
+                        <summary>概要</summary>
+                        <div class="details-content">
+                            <p>鹿児島市泉町にある「火山飯店」のWebサイトを作成しました。</p>
+                        </div>
+                    </details>
+                    <details name="work03">
+                        <summary>ターゲット</summary>
+                        <div class="details-content">
+                            <p>お年寄りからお子様まで、中華料理が好きな方々。</p>
+                        </div>
+                    </details>
+                    <details name="work03">
+                        <summary>制作期間</summary>
+                        <div class="details-content">
+                            <p>1ヶ月</p>
+                        </div>
+                    </details>
+                    <details name="work02">
+                        <summary>デザイン</summary>
+                        <div class="details-content">
+                            <p>オーナーの世界観(Instagram等)を壊さぬよう、シンプルな内容を目指しました。</p>
+                        </div>
+                    </details>
+                    <details name="work03">
+                        <summary>使用ツール</summary>
+                        <div class="details-content">
+                            <p>IFigma/Illustrator/photoshop/HTML/CSS</p>
+                        </div>
+                    </details>
+                    <details name="work03">
+                        <summary>課題</summary>
+                        <div class="details-content">
+                            <p>幅広いターゲットに向け、PC版スマホ版使いやすくする。</p>
+                        </div>
+                    </details>
+                    <details name="work03">
+                        <summary>感想</summary>
+                        <div class="details-content">
+                            <p>主にSNSにて情報を発信していますが、SNSをしていない層にも届くようサイトを制作させていただきました。GIF画像や営業カレンダーなど、授業で習ったことを活かせたのでよかったです。</p>
+                        </div>
+                        </details>
+                </div>
+
+    <div class="detail-visual">
+    <div class="kazan-visual-container">
+        <div class="img-vertical">
+            <a href="https://human.sakuraweb.com/st-07/~portfolio/html/02/">
+                <img src="photos/kazan.jpg" alt="火山飯店 料理写真">
+            </a>
+            
+            <img src="photos/kazancard.jpg" alt="火山飯店 ショップカード" onclick="openModal(this)">
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+    <section class="work-detail section">
+        <div class="container">
+            <div class="work-header">
+                <section id="work-banner">
+                <span class="work-num">04.</span>
+                <h3>バナー広告</h3>
+                </section>
+            </div>
+
+            <div class="detail-flex">
+                <div class="detail-info">
+                    <details name="work04">
+                        <summary>概要</summary>
+                        <div class="details-content">
+                            <p>架空のカフェの販促バナーとして制作しました。</p>
+                        </div>
+                    </details>
+                    <details name="work04">
+                        <summary>ターゲット</summary>
+                        <div class="details-content">
+                            <p>Instagramで情報を集める20代女性</p>
+                        </div>
+                    </details>
+                    <details name="work04">
+                        <summary>制作期間</summary>
+                        <div class="details-content">
+                            <p>3時間</p>
+                        </div>
+                    </details>
+                    <details name="work04">
+                        <summary>デザイン</summary>
+                        <div class="details-content">
+                            <p>写真自体にインパクトを持たせ、目に留まるようなデザインを目指しました。</p>
+                        </div>
+                    </details>
+                    <details name="work04">
+                        <summary>使用ツール</summary>
+                        <div class="details-content">
+                            <p>Illustrator/photoshop/Photograph</p>
+                        </div>
+                    </details>
+                    <details name="work04">
+                        <summary>課題</summary>
+                        <div class="details-content">
+                            <p>画像を見て、投稿内容やアカウントまで見てもらえるよう考える。</p>
+                        </div>
+                    </details>
+                    <details name="work04">
+                        <summary>感想</summary>
+                        <div class="details-content">
+                            <p>自分自身で撮影しました。写真自体が綺麗に撮れたので、素材を生かしました。美味しそうと思っていただけるデザインになったのでは...</p>
+                        </div>
+                    </details>
+                </div>
+                
+
+                <div class="detail-visual">
+    <img src="photos/IMG_1000.jpg" 
+         alt="バナー広告モックアップ" 
+         data-full="photos/IMG_9999.jpg" 
+         onclick="openCustomModal(this)">
+</div>
+            </div>
+        </div>
+    </section>
+    <section class="work-detail section">
+        <div class="container">
+            <div class="work-header">
+                <section id="work-web">
+                <span class="work-num">05.</span>
+                <h3>Webデザイン</h3>
+                </section>
+            </div>
+
+            <div class="detail-flex">
+                <div class="detail-info">
+                    <details name="work05">
+                        <summary>概要</summary>
+                        <div class="details-content">
+                            <p>Web制作未経験のわたしの作品集。転職するにあたり、自分の能力を知ってもらう為、制作しました。</p>
+                        </div>
+                    </details>
+                    <details name="work05">
+                        <summary>ターゲット</summary>
+                        <div class="details-content">
+                            <p>これから転職活動する上での企業へ</p>
+                        </div>
+                    </details>
+                    <details name="work05">
+                        <summary>制作期間</summary>
+                        <div class="details-content">
+                            <p>1ヶ月</p>
+                        </div>
+                    </details>
+                    <details name="work05">
+                        <summary>デザイン</summary>
+                        <div class="details-content">
+                            <p>自分の好きなモノトーンでクールなサイトを目指しました。伝えたい内容も分かりやすくシンプルに。</p>
+                        </div>
+                    </details>
+                    <details name="work05">
+                        <summary>使用ツール</summary>
+                        <div class="details-content">
+                            <p>Illustrator/photoshop/Figma/HTML/CSS/Javascript</p>
+                        </div>
+                    </details>
+                    <details name="work05">
+                        <summary>課題</summary>
+                        <div class="details-content">
+                            <p>自分らしさを出しつつ、自分のことをわかりやすく伝える。</p>
+                        </div>
+                    </details>
+                    <details name="work05">
+                        <summary>感想</summary>
+                        <div class="details-content">
+                            <p>制作中は「地味かな？」と思いましたが意外としっくりきました。Aboutページの写真の紹介欄がお気に入りです。シンプルイズザベスト。</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="detail-visual">
+                    <a href="https://human.sakuraweb.com/st-07/~portfolio/html/01/index.html"></a>
+                    <img src="photos/Webdesing.jpg" alt="portfolio" >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <nav class="footer-nav">
+            <a href="index.html">Home.</a>
+            <a href="About.html">About.</a>
+            <a href="portfolio.html">Portfolio.</a>
+            <a href="contact.html">Contact.</a>
+        </nav>
+        <p class="privacy">プライバシーポリシー</p>
+        <p class="copyright">&copy; 2026 Kahori Yotsumoto.</p>
+    </footer>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        function openModal(element) {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImg");
+            modal.style.display = "flex";
+            modalImg.src = element.src;
+        }
+
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+
+    function openCustomModal(element) {
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImg");
+        
+        modal.style.display = "flex";
+
+        // data-full 属性があればそれを、なければ src を拡大表示する
+        const fullImage = element.getAttribute('data-full');
+        modalImg.src = fullImage ? fullImage : element.src;
+    }
+
+    // 他の画像もこの関数を使うようにHTML側の onclick="openModal(this)" を 
+    // onclick="openCustomModal(this)" に書き換えるか、
+    // または従来の openModal 関数も残しておいてください。
+
+    function closeModal() {
+        document.getElementById("imageModal").style.display = "none";
+    }
+</script>
+    </script>
+</body>
+</html>

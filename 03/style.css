@@ -1,0 +1,585 @@
+/* 
+  共通スタイル 
+  背景色やネオンカラーなど、全体で使う色を定義しています。
+*/
+:root {
+  --pure-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Jost', sans-serif; /* ベースフォント */
+  background-color: #050505;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  overflow: hidden;
+}
+
+/* --- iPhone Mockup / Wallpaper --- */
+.phone-mockup {
+  width: 300px;
+  height: 650px;
+  border-radius: 44px;
+  border: 10px solid #787878;
+  position: relative;
+  /* overflowを意図的にvisibleにして、キャプチャ時の見切れを防いでいます */
+  box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+  background: #8b8b8b;
+  display: flex;
+  flex-direction: column;
+}
+
+.wallpaper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px; /* 内側の角丸 */
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+
+/* 
+  【target-div】
+  ここが「画像として切り出される透過エリア」です。
+  paddingやoverflowの設定によって、文字が欠けるのを防いでいます。
+*/
+#target-div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background: transparent;
+  overflow: visible;
+  /* 念のためキャプチャ時に見切れないようpaddingを内部的に多めに確保 */
+  display: flex;
+}
+
+/* 
+  【カスタマイズのヒント】
+  個別のパーツ（月、日、時間など）を自由に動かしたい場合は、
+  各クラス（.month, .date, .weekday, .time）に対して 
+  position: absolute; を設定し、top/bottom/left/right で位置を調整してみてください。
+  親要素（#target-div）を基準にして、パーツを自由に配置できます。
+*/
+
+/* --- パターン5: Floral & Graphic Minimal (Figmaデザイン再現) --- */
+
+/* 【注意】
+  このデザインを再現するには、HTML構造に少し変更が必要です（JS側の役割になります）。
+  具体的には、日付表示を「November 18」だけでなく、
+  「Novemer」「18」「Date」「18」と細分化して配置する必要があります。
+  ここでは、JSがそのようにDOMを構築したと仮定したCSSを記述します。
+*//* --- パターン4: 左下の日付ブロック (JUNE 03完全再現版) --- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Baskervvville:ital@0;1&family=Jost:wght@400;700;900&display=swap');
+
+.pattern-0-date-block {
+  position: absolute;
+  bottom: 60px;
+  left: 45px;
+  display: flex;
+  align-items: stretch; /* ★中身の「文字」と「ライン」の端を揃える */
+  gap: 12px;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/* JUNE と 03 をまとめるグループ */
+.pattern-0-date-block .text-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* ★上下にピッタリ張り付かせる */
+}
+
+/* JUNE */
+.pattern-0-date-block .month {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.5; /* 行間を極限まで詰める */
+  
+}
+
+/* 03 */
+.pattern-0-date-block .date {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+/* ★右側の縦ライン：JUNEの頭から03の底までを繋ぐ */
+.pattern-0-date-block .vertical-line {
+  width: 0.5px;
+  background: #fff;
+  /* 文字のブロックと同じ高さになるように、余計なマージンを排除 */
+  margin: -15px 0; 
+}
+
+/* --- パターン0: 中央の回転テキスト部分 --- */
+
+.pattern-0-vertical-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  display: flex;
+  /* align-items: baseline を center に変えると、線の中心と文字の中心が合います */
+  align-items: center; 
+  gap: 20px; /* 曜日・線・時間の距離 */
+  color: #fff;
+  mix-blend-mode: difference;
+  white-space: nowrap;
+}
+
+/* ★ここが「曜日と時間の間の線」の調整 */
+.pattern-0-vertical-container .center-separator-line {
+  /* 幅（太さ）と高さ（長さ）の設定 */
+  width: 0.5px; 
+  height: 20px; /* ★ここを大きくすると、曜日と時間を貫くように長くなります */
+  background: rgb(255, 255, 255); /* 少し透過させるとFigmaっぽいです */
+  flex-shrink: 0;
+}
+
+.pattern-0-vertical-container .weekday {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: capitalize;
+}
+
+.pattern-0-vertical-container .time {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* --- パターン1: Floral Editorial (Figma Exact Match) --- */
+#target-div.pattern-1 {
+  position: relative;
+  font-family: 'Jost', sans-serif;
+  color: #fff;
+  overflow: visible;
+}
+
+/* 右上：March 13 の位置調整 */
+.pattern-1-top {
+  position: absolute;
+  /* topを 55px から 75px 程度に下げて「March」を下に移動 */
+  top: 75px; 
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 5;
+}
+
+.pattern-1 .month {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  /* 数字との重なりを維持しつつ位置を確定 */
+  margin-bottom: -12px; 
+  line-height: 1;
+}
+
+.pattern-1 .date-number {
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -4px;
+
+  /* ★13の位置：Dateのベースラインと合うように数値を微調整 */
+  /* topを下げた分、ここも 22px 前後で微調整してください */
+  transform: translateY(22px); 
+}
+
+
+
+/* 垂直エリア：Date | 13 */
+.pattern-1-vertical {
+  position: absolute;
+  top: 68px;
+  right: 155px;
+  display: flex;
+  flex-direction: row;
+
+  /* ★重要：下端で揃える */
+  align-items: flex-end; 
+  transform: rotate(-90deg);
+  transform-origin: right center;
+  gap: 0;
+}
+
+.pattern-1-vertical .vertical-text {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  /* ★重要：余計な行間を消してベースラインを確定させる */
+  line-height: 1; 
+}
+
+/* 垂直の細い線（Dateと13の間） */
+.pattern-1-vertical::after {
+  content: "";
+  width: 45px;       /* 線の長さ（お好みで） */
+  height: 1px;     /* 線の太さ */
+  background: rgb(255, 255, 255);
+  margin-left: 10px;
+  margin-right: 10px;
+  /* ★重要：Date(13px)の高さの中央付近(約6.5px)に線を持ち上げる */
+  margin-bottom: 6.5px; 
+}
+
+/* 垂直エリアの数字（13） */
+.pattern-1-vertical .vertical-number {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;    /* ★重要：下端を揃えるために必須 */
+  letter-spacing: -1px;
+}
+
+/* 左下：Saturday / am10:24 */
+.pattern-1-bottom {
+  position: absolute;
+  bottom: 85px;
+  left: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* 曜日（上段） */
+.pattern-1 .weekday {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px; /* 線との隙間 */
+  line-height: 1;
+}
+
+/* 曜日と時間の間の「線」 */
+.pattern-1-bottom .separator-line {
+  width: 145px;
+  height: 1px;
+  background: rgb(255, 255, 255);
+  margin-bottom: 12px; /* 時間との隙間 */
+}
+
+/* 時間（下段） */
+.pattern-1 .time {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+/* パターン2: Lunar Brutalist (Figma 月のデザイン再現) */
+#target-div.pattern-2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* font-family: 'Jost', sans-serif; */
+  font-family: sans-serif;
+  color: #fff; /* 背景が暗い想定で白に設定 */
+}
+
+/* --- パターン2: Lunar Brutalist (Figma 曜日デザイン再現) --- */
+
+/* --- パターン2: Lunar Stacked Typography --- */
+
+/* --- パターン2: Lunar Stacked & Side Alignment (Figma完全再現) --- */
+
+/* 曜日の3層重ね */
+.weekday-stack {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.pattern-2 .weekday {
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 0.3; /* 重なり具合を調整 */
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.pattern-2 .weekday.solid {
+  color: #fff;
+  z-index: 3;
+}
+
+.pattern-2 .weekday.outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+  z-index: 1;
+}
+
+
+
+
+/* 3. 右端の垂直情報サイドバー (180度回転・縦一列) */
+.pattern-2-sidebar {
+  position: absolute;
+  right: 5px; 
+  /* top: 0; */
+  /* bottom: 0; */
+  /* display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 80px; */
+  z-index: 5;
+  height: 100%;
+
+  /* ★ここがポイント：全体を180度回転 */
+  /* transform: rotate(180deg); */
+}
+
+.time-wrap {
+  height: 50%;
+  position: relative;
+  top: 38%;
+}
+
+.pattern-2-sidebar .time {
+  margin-bottom: 3rem;
+  margin-top: 8rem;
+  transform: rotate( 270deg );
+}
+
+.pattern-2-sidebar .date-label {
+  transform: rotate( 270deg );
+}
+
+.pattern-2-sidebar .time,
+.pattern-2-sidebar .date-label {
+  /* writing-mode: vertical-rl; */
+  text-orientation: mixed;
+  
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.pattern-2-sidebar .date-label {
+  text-transform: lowercase;
+}
+
+
+/* 中央下の日付 (03 / 12) */
+.pattern-2-date-wrap {
+  position: absolute;
+  bottom: 120px; /* 位置を少し上に調整 */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pattern-2 .month {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  border-bottom: 3px solid #fff;
+  padding-bottom: 5px;
+}
+
+.pattern-2 .date {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  margin-top: 10px;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+}
+
+/* --- パターン3: Classical Serif Exact Match (Figma完全再現) --- */
+
+/* Google Fontsからセリフ体をインポート */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+/* --- パターン3: Classical Serif (Figma完コピ版) --- */
+
+#target-div.pattern-3 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: 'Playfair Display', serif; 
+  color: #000;
+}
+
+
+/* --- パターン3: エディトリアル・セリフ (Figma左配置版) --- */
+
+.pattern-3-date-wrap {
+  position: absolute;
+  top: 15%; 
+  left: 40px; /* ★ここをrightからleftに変更 */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* ★左揃えに変更 */
+}
+
+/* 月の名前（August / March）と下線のグループ */
+.pattern-3 .month-row {
+  position: relative;
+  display: inline-block;
+}
+
+.pattern-3 .month {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+/* Marchと13の間の線 */
+.pattern-3 .date-separator {
+  width: 160px; /* 線を長くする */
+  height: 1px;
+  background: #000;
+  margin-top: 4px;
+  margin-bottom: 2px;
+  /* 左揃えなので、右側に突き出すように設定 */
+}
+
+/* Augustの文字のすぐ下を走るライン */
+.pattern-3 .month-row .underline {
+  position: absolute;
+  left: -20px;   /* 文字の左側にはみ出す */
+  bottom: 8px;   /* 文字の下端に少し重ねる */
+  width: calc(100% + 40px); /* 文字幅より左右に長く */
+  height: 1px;
+  background: #000;
+  z-index: 1;
+}
+
+.pattern-3 .date-number {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+  /* 線に食い込ませるために少し上に */
+  transform: translateY(-1px); 
+  /* 必要に応じて少し右にずらして「13」の位置を調整 */
+  margin-left: 20px; 
+}
+
+/* 時刻と曜日は「右」に置くことで、Figmaらしい対角線のバランスを作ります */
+.pattern-3 .time {
+  position: absolute;
+  top: 42%; 
+  right: 40px; /* 時刻は右のまま */
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  text-align: right;
+}
+
+.pattern-3-bottom {
+  position: absolute;
+  bottom: 18%;
+  right: 40px; /* 曜日も右のまま */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.pattern-3 .weekday {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pattern-3-bottom .separator-line {
+  width: 220px; 
+  height: 1px;
+  background: #000;
+}
+
+
+
+
+/* 
+  新しく自分だけのデザインを追加したい場合は、
+  ここから下に新しいクラスを追加し、JS側でパターンのランダム範囲を
+  広げる（randomIndexを調整する）ことで表示できます。
+*/
+
+/* --- UI --- */
+.ui-container {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+#copy-btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 18px 40px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#copy-btn:hover {
+  background: var(--neon-green);
+  transform: translateY(-3px);
+}
+
+#refresh-btn {
+  background: none;
+  border: 1px solid #333;
+  color: #555;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#refresh-btn:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+#status-msg {
+  font-size: 14px;
+  opacity: 0.4;
+  font-weight: 300;
+}

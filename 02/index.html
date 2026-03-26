@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+    <title>火山飯店</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
+
+        body {
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        /* --- ヘッダー・共通ライン設定 --- */
+        .header {
+            width: 100%;
+            padding: 0;
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        /* --- ヘッダー・雷文の調整 --- */
+        .header::before {
+            content: "";
+            display: block;
+            width: 100%;
+    /* 1. 高さを小さくする (例: 40px -> 25px) */
+            height: 25px; 
+            background-image: url("1086134.png");
+    /* 2. 雷文画像自体の高さを指定する。
+       containだと枠いっぱいになるので、高さをpxで指定します (例: 15px) */
+            background-size: auto 15px; 
+    /* 3. 画像の位置を中心に調整する */
+            background-position: center center;
+            background-repeat: repeat-x;
+            margin-bottom: 10px;
+        }
+
+        .header::before { margin-bottom: 10px; }
+        
+
+        .header-inner {
+            padding: 10px 5%;
+            align-items: center;
+            justify-content: space-between;
+            display: flex;
+            background-color: #ffffff;
+        }
+
+        /* ロゴ画像 */
+        .header-inner img {
+            width: 200px; /* デフォルトサイズ */
+            height: auto;
+        }
+        
+
+        .g-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        .g-nav a {
+            text-decoration: none;
+            color: #ff0000;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .g-nav .current {
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 4px;
+        }
+
+        /* --- メインビジュアル --- */
+        #header-img {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .base {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Swiper全体のサイズ設定 */
+.swiper-container {
+    width: 100%;
+    height: 60vh; /* 画面の高さ60%分。お好みで調整してください */
+    position: relative;
+}
+
+.hero-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 枠いっぱいに隙間なく表示 */
+    display: block;
+}
+
+/* 以前のoverlay設定をそのまま活用 */
+.overlay {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    z-index: 10;
+    pointer-events: none; /* 下のスライド操作を邪魔しない */
+}
+
+        /* --- お知らせ --- */
+        #news {
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        #news h2 { color: #ff0000; }
+
+        #news ul { list-style: none; padding: 0; }
+
+        #news li {
+            padding: 15px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        #news a { text-decoration: none; color: #333; }
+
+        /* --- 地図 --- */
+        #mail { padding: 50px 5%; text-align: center; }
+
+        iframe {
+            max-width: 100%;
+            border: 0;
+        }
+
+        /* --- 店舗情報 --- */
+        #guidance {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px 5%;
+        }
+
+        #guidance li {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .text3 {
+            width: 120px;
+            font-weight: bold;
+            color: #ff0000;
+            flex-shrink: 0;
+        }
+
+        .form-btn-container {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .form-btn {
+            background-color: #000000;
+
+            color: #ffffff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* --- フッター --- */
+        /* フッター全体の調整 */
+        .footer {
+            background-color: #ffffff;
+            padding: 40px 0 0 0; /* 下側のパディングを0にします */
+            justify-content: space-between;
+            position: relative; /* ラインを配置するための基準 */
+            flex-wrap: wrap;    /* 中身が並びきらない時のための保険 */
+        }
+
+/* フッターの一番下にラインを追加 */
+        /* --- フッター・雷文の調整 --- */
+/* フッターもヘッダーと同じサイズに合わせます */
+        .footer::after {
+            content: "";
+            display: block;
+            width: 100%;
+   /* ヘッダーと同じ25px */
+            height: 25px;      
+            background-image: url("1086134.png");
+   /* ヘッダーと同じく、画像の高さは15pxに */
+            background-size: auto 15px; 
+            background-position: center center;
+            background-repeat: repeat-x;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 5% 30px 5%;
+        }
+
+        .footer-nav { list-style: none; padding: 0; margin: 0; }
+        .footer-nav li { margin-bottom: 8px; }
+        .footer-nav a { text-decoration: none; color: #ff0000; font-size: 14px; }
+
+        .footer-info { text-align: right; color: #ff0000; font-size: 14px; }
+        .footer-name { font-size: 18px; font-weight: bold; margin-bottom: 5px; }
+
+        /* --- レスポンシブ (スマホ) --- */
+        @media (max-width: 768px) {
+            /* ラインを細くする */
+            .header::before,  .footer::after {
+                height: 25px;
+            }
+
+            .header-inner {
+                flex-direction: column; /* 縦並び */
+                gap: 15px;
+            }
+
+            .g-nav {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .g-nav a { font-size: 12px; }
+
+            .overlay {
+                width: 150px; /* スマホでは火山を小さく */
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .footer-info { text-align: center; }
+
+            #guidance li {
+                flex-direction: column;
+            }
+            
+            .text3 { margin-bottom: 5px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html"><img src="ロゴ.png" alt="火山飯店"></a>
+            <ul class="g-nav">
+                <li><a href="index.html" class="current">ホーム</a></li>
+                <li><a href="information.html">お知らせ</a></li>
+                <li><a href="menu.html">メニュー</a></li>
+                <li><a href="reservation.html">ご予約方法</a></li>
+                <li><a href="https://www.instagram.com/kazan_hanten/">Instagram</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div id="header-img">
+    <div class="swiper-container mySwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <video src="311pOk2JxXWyOTWM01GOFOsznp3Vhk0CH6fNmD-jKbg.MP4" autoplay loop muted playsinline class="hero-media"></video>
+            </div>
+        </div>
+        <img src="IMG_2647.gif" class="overlay">
+    </div>
+</div>
+
+    <div id="news">
+        <h2>お知らせ</h2>
+        <ul>
+            <li>
+                <a href="https://www.instagram.com/p/DVSLLTViKvy/">2026.02.28 3月営業日のご案内</a>
+            </li>
+            <li>
+                <a href="https://www.instagram.com/p/DUKwTKmE9J3/">2026.01.31 2月営業日のご案内</a>
+            </li>
+        </ul>
+    </div>
+
+    <div id="mail">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13593.866012181332!2d130.5493924199576!3d31.593674688604253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x353e5f8122bc3b21%3A0xffcb103111daf74f!2z54Gr5bGx6aOv5bqX!5e0!3m2!1sja!2sjp!4v1773748140748!5m2!1sja!2sjp" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></iframe>
+        <p>※駐車場はございませんので、近隣のコインパーキングをご利用ください</p>
+    </div>
+
+    <div id="guidance">
+        <ul>
+            <li>
+                <span class="text3">営業時間</span>
+                <span>Lunch 11:00〜14:30（14:00LO） / Dinner 17:00〜22:00（21:00LO）</span>
+            </li>
+            <li>
+                <span class="text3">定休日</span>
+                <span>日曜 ※他不定休(営業カレンダーをご確認ください)</span>
+            </li>
+            <li>
+                <span class="text3">住所</span>
+                <span>鹿児島市泉町8-10</span>
+            </li>
+            <li>
+                <span class="text3">電話番号</span>
+                <a href="tel:0992107935" style="color: inherit; text-decoration: none;">099-210-7935</a>
+            </li>
+            <li>
+                <span class="text3">お支払い</span>
+                <span>現金・PayPay・Payどん</span>
+            </li>
+        </ul>
+        <p style="text-align: center; margin-top: 20px;">最新の情報は<a href="https://www.instagram.com/kazan_hanten/">Instagram</a>をご確認ください。</p>
+    </div>
+
+    <div class="form-btn-container">
+        <a class="form-btn" href="reservation.html">ご予約はこちらから</a>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <ul class="footer-nav">
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="information.html">お知らせ</a></li>
+                <li><a href="menu.html">メニュー</a></li>
+                <li><a href="reservation.html">ご予約方法</a></li>
+                <li><a href="https://www.instagram.com/kazan_hanten/">Instagram</a></li>
+            </ul>
+            <div class="footer-info">
+                <p class="footer-name">火山飯店</p>
+                <p>〒892-0822 鹿児島市泉町8-10</p>
+                <p>Tel 099-210-7035</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+    const swiper = new Swiper(".mySwiper", {
+        loop: true,               // 無限ループ
+        effect: "fade",           // フェードで切り替え
+        autoplay: {
+            delay: 5000,          // 5秒ごとに切り替え
+            disableOnInteraction: false,
+        },
+        speed: 2000,              // 切り替えにかかる時間（2秒かけてゆっくり）
+    });
+</script>
+</body>
+
+</html>

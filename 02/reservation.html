@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>ご予約方法 | 火山飯店</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
+
+        body { 
+            margin: 0; 
+            font-family: sans-serif; 
+            background-color: #ffffff; 
+            color: #333; 
+        }
+
+        /* --- リンク色設定 (紫にならないようにする) --- */
+        a {
+            text-decoration: none;
+            color: #ff0000;
+        }
+        a:visited {
+            color: #ff0000;
+        }
+        a:hover {
+            opacity: 0.7;
+        }
+
+        /* --- ヘッダー --- */
+        .header {
+            width: 100%;
+            padding: 0;
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        /* --- ヘッダー・雷文の調整 --- */
+.header::before {
+    content: "";
+    display: block;
+    width: 100%;
+    /* 1. 高さを小さくする (例: 40px -> 25px) */
+    height: 25px; 
+    background-image: url("1086134.png");
+    /* 2. 雷文画像自体の高さを指定する。
+       containだと枠いっぱいになるので、高さをpxで指定します (例: 15px) */
+    background-size: auto 15px; 
+    /* 3. 画像の位置を中心に調整する */
+    background-position: center center;
+    background-repeat: repeat-x;
+    margin-bottom: 10px;
+}
+
+        .header-inner {
+            padding: 10px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #ffffff;
+        }
+
+        .header-inner img {
+            width: 200px;
+            height: auto;
+        }
+
+        .g-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        .g-nav a {
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .g-nav .current {
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 4px;
+        }
+
+        /* --- コンテンツ --- */
+        .reservation-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px 20px;
+        }
+
+        h2 { 
+            font-family: sans-serif; 
+            color: #333; 
+            margin-bottom: 40px; 
+        }
+
+        .flex-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .reserve-text { 
+            flex: 1; 
+            min-width: 300px; 
+            line-height: 1.8; 
+        }
+
+        .tel-number {
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 2px solid #333;
+            display: inline-block;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .note { 
+            font-size: 0.8em; 
+            color: #666; 
+            margin-top: 15px; 
+        }
+        
+        .breadcrumb{
+        padding-left: 40px;
+        margin-top: 30px;
+        font-size: 14px;
+            
+    }
+
+        /* --- カレンダー --- */
+        .calendar-area { 
+            flex: 1; 
+            min-width: 320px; 
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            table-layout: fixed;
+        }
+
+        .calendar-table th, .calendar-table td {
+            border: 1px solid #ddd;
+            text-align: center;
+            padding: 8px 0;
+        }
+
+        .calendar-table th {
+            background-color: #f8f8f8;
+            font-weight: bold;
+        }
+
+        .calendar-table td {
+            height: 55px;
+            vertical-align: top;
+        }
+
+        /* 日曜日（1列目）の設定 */
+        .calendar-table tr td:first-child, 
+        .calendar-table tr th:first-child {
+            color: #ff0000;
+            background-color: #fff0f0;
+        }
+
+        .calendar-table tr td:first-child::after {
+            content: "店休日";
+            display: block;
+            font-size: 0.7em;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        /* 特定の休み（off-day）の設定 */
+        .off-day {
+            color: #ff0000 !important;
+            background-color: #fff0f0 !important;
+        }
+
+        .off-day::after {
+            content: "店休日";
+            display: block;
+            font-size: 0.7em;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        .insta-msg {
+            text-align: center;
+            margin: 40px 0;
+            font-weight: bold;
+        }
+
+        /* --- フッター --- */
+        .footer {
+            background-color: #ffffff;
+            padding: 40px 0 0 0;
+            position: relative;
+        }
+
+        /* --- フッター・雷文の調整 --- */
+/* フッターもヘッダーと同じサイズに合わせます */
+.footer::after {
+   content: "";
+   display: block;
+   width: 100%;
+   /* ヘッダーと同じ25px */
+   height: 25px;      
+   background-image: url("1086134.png");
+   /* ヘッダーと同じく、画像の高さは15pxに */
+   background-size: auto 15px; 
+   background-position: center center;
+   background-repeat: repeat-x;
+}
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 5% 30px 5%;
+        }
+
+        .footer-nav { 
+            list-style: none;
+            padding: 0;
+            margin: 0; 
+        }
+
+        .footer-nav li { 
+            margin-bottom: 8px; 
+        }
+
+        .footer-info { 
+            text-align: right; 
+            color: #ff0000; 
+            font-size: 14px; 
+        }
+
+        .footer-name { 
+            font-size: 18px; 
+            font-weight: bold; 
+            margin-bottom: 5px; 
+        }
+
+        /* --- レスポンシブ --- */
+        @media (max-width: 768px) {
+            .header::before, .footer::after {
+                 height: 25px; 
+                }
+
+            .header-inner { 
+                flex-direction: column; 
+                gap: 15px; 
+            }
+
+            .g-nav { 
+                gap: 10px; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+            }
+
+            .g-nav a { font-size: 12px; }
+
+            .flex-top { 
+                flex-direction: column;
+            }
+
+            .calendar-area { 
+                width: 100%; 
+                min-width: 100%; 
+            }
+
+            .footer-content { 
+                flex-direction: column; 
+                align-items: center; 
+                text-align: center; 
+                gap: 30px; 
+            }
+
+            .footer-info { 
+                text-align: center; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html"><img src="ロゴ.png" alt="火山飯店"></a>  
+            <ul class="g-nav">
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="information.html">お知らせ</a></li>
+                <li><a href="menu.html">メニュー</a></li>
+                <li><a href="reservation.html" class="current">ご予約方法</a></li>
+                <li><a href="https://www.instagram.com/kazan_hanten/">Instagram</a></li>
+            </ul>
+        </div>
+        <div class="breadcrumb">火山飯店 / ご予約方法</div>
+    </header>
+
+    <div class="reservation-container">
+
+        <div class="flex-top">
+            <div class="reserve-text">
+                <p>ご予約に関しましてはお電話、Instagram DMにて承っております。</p>
+                TEL→<a href="tel:0992107935" class="tel-number">099-210-7935</a>
+                <div class="note">
+                    調理中、混雑時はお電話に出られない場合がございます。<br>
+                    その際は少し時間を置いていただくか、DMをご利用ください。
+                </div>
+            </div>
+
+            <div class="calendar-area">
+                <h3>2026年 3月 営業カレンダー</h3>
+                <div class="calendar-frame">
+                    <table class="calendar-table">
+                        <thead>
+                            <tr>
+                                <th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td><td class="off-day">2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+                            </tr>
+                            <tr>
+                                <td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td>
+                            </tr>
+                            <tr>
+                                <td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td>
+                            </tr>
+                            <tr>
+                                <td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td>
+                            </tr>
+                            <tr>
+                                <td>29</td><td class="off-day">30</td><td>31</td><td></td><td></td><td></td><td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="insta-msg">
+            ー 最新の空き状況は<a href="https://www.instagram.com/kazan_hanten/">Instagram</a>で発信中！ ー
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <ul class="footer-nav">
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="information.html">お知らせ</a></li>
+                <li><a href="menu.html">メニュー</a></li>
+                <li><a href="reservation.html">ご予約方法</a></li>
+                <li><a href="https://www.instagram.com/kazan_hanten/">Instagram</a></li>
+            </ul>
+            <div class="footer-info">
+                <p class="footer-name">火山飯店</p>
+                <p>〒892-0822 鹿児島市泉町8-10</p>
+                <p>Tel 099-210-7035</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

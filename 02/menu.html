@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>メニュー | 火山飯店</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+    <style>
+         @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
+
+
+
+    body{
+        margin: 0%;
+
+    }
+
+
+    /* --- ヘッダー・共通ライン設定 --- */
+    .header {
+        width: 100%;
+        padding: 0;
+        background-color: #ffffff;
+        position: relative;
+    }
+
+    /* --- ヘッダー・雷文の調整 --- */
+    .header::before {
+        content: "";
+        display: block;
+        width: 100%;
+    /* 1. 高さを小さくする (例: 40px -> 25px) */
+        height: 25px; 
+        background-image: url("1086134.png");
+    /* 2. 雷文画像自体の高さを指定する。
+       containだと枠いっぱいになるので、高さをpxで指定します (例: 15px) */
+        background-size: auto 15px; 
+    /* 3. 画像の位置を中心に調整する */
+        background-position: center center;
+        background-repeat: repeat-x;
+        margin-bottom: 10px;
+    }
+
+
+    .header-inner {
+        padding: 10px 5%;
+        align-items: center;
+        justify-content: space-between;
+        display: flex;
+        background-color: #ffffff;
+        }
+
+    
+
+    h1{
+        font-size: 60px;
+        margin:0 0 0 100px;
+        color: #ff0000;
+    }
+
+    .header ul{
+        margin: 0%;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 15px;
+        list-style: none;
+        padding: 0 100px 0 0;
+        
+    }
+
+    /* ロゴ画像のサイズを調整 */
+    .header-inner img {
+        width: 200px; /* お好みの幅に調整してください */
+        height: auto; /* 縦横比を維持 */
+    }
+
+    .header-img{
+        position: relative;
+        display: inline-block;
+    }
+    .header ul{
+        margin: 0%;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 15px;
+        list-style: none;
+        padding: 0 0 0 0;
+        }
+
+    .header ul li {
+        display: inline-block;
+         
+    }
+        
+    .header ul li a{
+        text-decoration: none;
+        color: #ff0000;
+    }
+
+    .header ul li:last-child {
+        margin-right: 0;
+    }
+
+    .g-nav {
+        list-style:  none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 20px;
+    }
+
+    .g-nav a {
+        text-decoration: none;
+        color: #ff0000;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .g-nav .current {
+        border-bottom: 2px solid #ff0000;
+        padding-bottom: 4px;
+    }
+
+    
+    .breadcrumb{
+        padding-left: 40px;
+        margin-top: 30px;
+        font-size: 14px;
+            
+    }
+
+    /* --- メインコンテンツ --- */
+    .main-content {
+        padding: 20px 60px 60px 60px;
+        flex: 1;
+    }
+    /* --- 「and more...」リンクのスタイル設定 --- */
+    .main-content a {
+        text-decoration: underline; /* none から underline に変更 */
+        color: #ff0000;
+        margin-right: 20px;         /* リンク同士の間に隙間を作る */
+        display: inline-block;      /* 余白を正しく反映させるため */
+    }
+
+/* マウスを乗せた時に少し変化させたい場合 */
+    .main-content a:hover {
+        opacity: 0.7;
+        text-decoration: none;      /* ホバーした時に下線を消す（お好みで） */
+    }
+
+    h2 {
+        font-size: 18px;
+        font-weight: normal; 
+        margin: 40px 0 20px; 
+    }
+
+    h3 { 
+        font-size: 16px; 
+        font-weight: normal; 
+        margin: 0 0 20px; 
+    }
+
+    .note { 
+        font-size: 12px; 
+        margin-left: 15px; 
+        color: #666; 
+        }
+
+    /* --- メニューグリッド --- */
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 3カラム */
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+
+    .image-box {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        margin-bottom: 15px;
+    }
+
+    .grid-item p {
+        text-align: center;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* --- メニュー補足文章の調整 --- */
+.menu-more-info {
+    text-align: center;
+    background-color: #fff1f1; /* ほんのり薄い赤 */
+    padding: 20px;
+    margin: 40px 0;
+    border-radius: 8px;
+}
+
+.menu-more-info p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #333;
+}
+
+.menu-more-info a {
+    color: #ff0000;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-right: 0%;
+}
+
+/* スマホ以外では改行しない設定（任意） */
+.sp-only { display: none; }
+
+@media (max-width: 768px) {
+    .sp-only { display: block; }
+    .menu-more-info { padding: 15px; font-size: 14px; }
+}
+
+    /* --- コース案内（画像エリア） --- */
+    .course-container {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .course-img-placeholder {
+        max-width: 800px;
+        width: 100%;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* 実際の手書き画像を表示する場合のスタイル */
+    .course-img-placeholder img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* --- フッター --- */
+    /* フッター全体の調整 */
+    .footer {
+        background-color: #ffffff;
+        padding: 40px 0 0 0; /* 下側のパディングを0にします */
+        justify-content: space-between;
+        position: relative; /* ラインを配置するための基準 */
+        flex-wrap: wrap;    /* 中身が並びきらない時のための保険 */
+    }
+
+    /* フッターの一番下にラインを追加 */
+    /* --- フッター・雷文の調整 --- */
+/* フッターもヘッダーと同じサイズに合わせます */
+    .footer::after {
+       content: "";
+       display: block;
+       width: 100%;
+   /* ヘッダーと同じ25px */
+       height: 25px;      
+       background-image: url("1086134.png");
+   /* ヘッダーと同じく、画像の高さは15pxに */
+       background-size: auto 15px; 
+       background-position: center center;
+       background-repeat: repeat-x;
+    }
+    
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0 5% 30px 5%;
+    }
+
+    
+    .footer-nav { 
+        list-style: none;
+        padding: 0;
+        margin: 0; 
+    }
+
+    .footer-nav li { 
+        margin-bottom: 8px; 
+    }
+
+    .footer-nav a { 
+        text-decoration: none; 
+        color: #ff0000; 
+        font-size: 14px; 
+    }
+
+    .footer-info { 
+        text-align: right; 
+        color: #ff0000; 
+        font-size: 14px; 
+    }
+
+    .footer-name { 
+        font-size: 18px; 
+        font-weight: bold; 
+        margin-bottom: 5px; 
+    }
+
+            /* --- レスポンシブ (スマホ) --- */
+        @media (max-width: 768px) {
+            /* ラインを細くする */
+            .header::before, .footer::after {
+                height: 25px;
+            }
+
+            .header-inner {
+                flex-direction: column; /* 縦並び */
+                gap: 15px;
+            }
+
+            .g-nav {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .g-nav a { font-size: 12px; }
+
+            .overlay {
+                width: 80px; /* スマホでは火山を小さく */
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 30px;
+            }
+
+    /* メインコンテンツの左右余白を狭くして、画像を大きく見せる */
+            .main-content {
+                padding: 20px 20px 60px 20px; 
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 40px; /* 縦に並ぶので、メニュー間の隙間を少し広げると見やすいです */
+            }
+    
+    
+
+            .footer-info { text-align: center; }
+
+            #guidance li {
+                flex-direction: column;
+            }
+            
+            .text3 { margin-bottom: 5px; }
+            /* --- レスポンシブ (スマホ) --- */
+
+    
+    /* ここに以下の設定を追加します */
+    .menu-grid {
+        grid-template-columns: 1fr; /* 3カラムから1カラム（100%幅）に変更 */
+        gap: 20px; /* スマホ用に隙間を少し狭く調整（お好みで） */
+    }
+
+    /* 以下、既存のスタイル */
+    .header::before, .footer::after {
+        height: 25px;
+    }
+        }
+
+    </style>
+</head>
+<body>
+
+        <header class="header">
+            <div class="header-inner">
+                <a href="index.html"><img src="ロゴ.png"></a>
+                    <ul class="g-nav">
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="information.html">お知らせ</a></li>
+                        <li><a href="menu.html" class="current">メニュー</a></li>
+                        <li><a href="reservation.html">ご予約方法</a></li>
+                        <li><a href="https://www.instagram.com/kazan_hanten/">Instagram</a></li>
+                    </ul>
+            </div>
+            <div class="breadcrumb">火山飯店 / メニュー</div>
+        </header>
+
+        <main class="main-content">
+    <h2>ランチメニュー</h2>
+    <div class="menu-grid">
+        <div class="grid-item">
+            <div class="image-box">
+                <img src="photo/kazan/IMG_3770.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <p>マグマ麻婆定食</p>
+        </div>
+         <div class="grid-item">
+            <div class="image-box">
+                <img src="photo/kazan/IMG_3808.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <p>チキン南蛮定食</p>
+        </div>
+        
+        <div class="grid-item">
+            <div class="image-box">
+                <img src="photo/kazan/IMG_3771.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <p>酢豚定食</p>
+        </div>
+        
+    </div>
+
+    <h2>ディナーメニュー <span class="note">※夜はワンドリンクオーダー制です。</span></h2>
+    <div class="menu-grid">
+            <div class="grid-item">
+            <div class="image-box">
+                <img src="photo/kazan/IMG_3807.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <p>豚しゃぶ香味胡麻ダレ</p>
+        </div>
+        <div class="grid-item">
+            <div class="image-box">
+                <img src="photo/kazan/IMG_1973.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <p>炒飯</p>
+        </div>
+        <div class="grid-item">
+            <div class="image-box">
+                <img src="photo/kazan/IMG_1234.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <p>ビンボーポテト</p>
+        </div>
+    </div>
+    <div class="menu-more-info">
+    <p>他にも30種類以上のメニューをご用意しております。<br class="sp-only">
+       最新のラインナップは<a href="https://www.instagram.com/kazan_hanten/">Instagram</a>をご覧ください。</p>
+</div>
+    <h2>ドリンクメニュー</h2> 
+    <div class="course-img-placeholder">
+        <img src="photo/kazan/IMG_2716.jpg">
+        </div>
+    <h2>テイクアウトメニュー</h2>
+    <p>2名様向け　夜の部テイクアウト3,000円セット</p>
+    <a href="https://www.instagram.com/stories/highlights/18084198503265266/">Lunch Time and more...</a>
+    <a href="https://www.instagram.com/stories/highlights/18100448698562377/">Dinner Time and more...</a>
+    <div class="course-img-placeholder">
+        <img src="photo/kazan/IMG_3260.jpg">
+    </div>
+
+    <h2>[飲み放題付]貸切コースのご案内</h2>
+    <p>2時間飲み放題付　4,000円コース<br>
+    10名様より貸切可能です！詳しくはスタッフまで！<br>
+※写真は一例です。お客様のご予算、料理のご要望に合わせてコース内容変更可能です。</p>
+    <div class="course-container">
+        <div class="course-img-placeholder">
+            <img src="photo/kazan/IMG_3259.jpg">
+        </div>
+    </div>
+</main>
+  
+
+        <footer class="footer">
+            <div class="footer-content">
+            <ul class="footer-nav">
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="information.html">お知らせ</a></li>
+                <li><a href="menu.html">メニュー</a></li>
+                <li><a href="reservation.html">ご予約方法</a></li>
+                <li><a href="https://www.instagram.com/kazan_hanten/">Instagram</a></li>
+            </ul>
+            <div class="footer-info">
+                <p class="footer-name">火山飯店</p>
+                <p>〒892-0822 鹿児島市泉町8-10</p>
+                <p>Tel 099-210-7035</p>
+            </div>
+        </div>
+        </footer>
+    </div>
+
+</body>
+</html>

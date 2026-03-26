@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About.</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+
+<style>
+:root {
+    --bg-color: #999999;
+    --side-bg: #a6a6a6; /* サイドの少し明るいグレー */
+    --text-color: #ffffff;
+    --line-color: rgb(255, 255, 255);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.8;
+}
+
+/* 左右の背景装飾（Figmaの薄いグレー部分） */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    width: 15%;
+    height: 100%;
+    background-color: var(--side-bg);
+    z-index: -1;
+}
+body::before { left: 0; }
+body::after { right: 0; }
+
+/* 全体レイアウト */
+.section {
+    padding: 100px 15%; /* 左右の余白をサイドバー分確保 */
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ヒーローエリア */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-menu {
+    position: absolute;
+    right: 5%;
+    top: 15%;
+    text-align: left;
+    color: #ffffff;
+}
+
+.nav-menu ul {
+    list-style: none;
+    border-left: 1px solid var(--line-color);
+    padding-left: 20px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* 1. 中央のメインコンテンツエリア全体に内側余白を作る */
+.section {
+    padding-top: 120px;
+    padding-left: 10%;
+    padding-right: 10%;
+    padding-bottom: 0%; /* 上下に120px、左右に10%の余白を確保 */
+    min-height: 100vh;
+    display: flex;
+    align-items: center; /* 縦方向の中央揃え */
+    box-sizing: border-box; /* 余白を含めたサイズ計算にする */
+    
+}
+
+/* 2. コンテンツが広がりすぎないように最大幅を絞る */
+.container {
+    width: 100%;
+    max-width: 900px; /* Figmaのバランスに近い幅に制限 */
+    margin: 0 auto;   /* 常に中央に配置 */
+}
+
+/* 3. Aboutセクションのテキストと写真の間の余白 */
+.flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* 上揃えにすると建築デザインっぽくなります */
+    gap: 80px; /* テキストと写真の間の距離をしっかり取る */
+}
+
+/* About. などの見出しを極細にする */
+h1,h2,h3 {
+    font-size: 2rem;
+    font-weight: 200; /* 数字が小さいほど細くなります（300がおすすめ） */
+    margin-bottom: 40px;
+    font-family: 'Inter', sans-serif; /* 英語フォントを優先適用 */
+}
+
+
+/* 本文テキストも少し細くしてバランスをとる */
+.text-content p {
+    font-weight: 300; 
+    line-height: 2.2; /* 行間をさらに広げて余白感を強調 */
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.9); /* ほんの少し透過させると柔らかい印象になります */
+}
+
+/* 5. 画像のサイズ調整（About部分） */
+.image-content {
+    flex: 0 0 300px; /* 写真の幅を300pxに固定して安定させる */
+}
+
+.image-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Portfolioのグリッドレイアウト（Figmaの互い違いを再現） */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px 40px;
+    margin-top: 50px;
+}
+
+
+/* 縦書きテキスト */
+.vertical-text {
+    position: fixed;
+    left: 2%;
+    top: 50%;
+    transform: rotate(-90deg) translateX(-50%);
+    transform-origin: left center;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+}
+
+/* スクロール指示 */
+.scroll-hint {
+    position: absolute;
+    bottom: 50px;
+    left: 18%;
+}
+
+
+
+/* フッター */
+.footer {
+    padding: 100px 15% 100px;
+    
+}
+
+.footer-nav{
+    padding-left: 20px;
+}
+
+.footer-nav a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    width: 120px; /* 一番長い 'Portfolio.' が収まる幅に固定 */
+    border-bottom: 1px solid var(--line-color);
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    transition: opacity 0.3s;
+}
+
+.footer-nav a:hover {
+    opacity: 0.6;
+}
+
+.privacy, .copyright {
+    text-align: center;
+    font-size: 0.8rem;
+    padding-top: 30px;
+}
+
+.privacy{
+    border-top: 1px solid var(--line-color); /* 下線の装飾 */
+    text-align: center;
+    margin-top: 40px; /* 上の要素との間隔 */
+    font-size: 0.8rem;
+    border-top: 1px solid #000000; /* ここを黒に変更 */
+    padding-top:30px;
+    color: #333333; /* 文字色も少し濃くするとバランスが良いです */
+}
+
+.copyright{
+    padding: 0%;
+    margin: 0%;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #333333;
+}
+
+/* ギャラリー全体の親要素 */
+.about-gallery {
+    padding: 80px 0;
+    width: 100%;
+    overflow: hidden; /* はみ出た分を隠す */
+}
+
+/* 画像が並ぶコンテナ */
+.gallery-container {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    padding: 0 15% 30px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    
+    /* 初期状態：透明にしておく */
+    opacity: 0;
+    cursor: grab;
+}
+
+/* 画面内に入った時に実行されるアニメーション */
+.gallery-container.is-shown {
+    /* 1.2秒かけてクイッと動かす設定 */
+    animation: quick-hint 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* 「クイッ」という動きの中身（keyframes） */
+@keyframes quick-hint {
+    0% {
+        opacity: 0;
+        transform: translateX(60px); /* 最初は少し右側に */
+    }
+    40% {
+        opacity: 1;
+        transform: translateX(-30px); /* ここで一瞬左にグイッと突き抜ける */
+    }
+    70% {
+        transform: translateX(10px); /* 少しだけ右に跳ね返る（バウンド） */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);    /* 定位置でピタッと止まる */
+    }
+}
+
+.gallery-container:active {
+    cursor: grabbing;
+}
+
+/* スクロールバーを非表示にする（デザイン重視） */
+.gallery-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* 画面内に入った時に付与されるクラス */
+.gallery-container.is-shown {
+    transform: translateX(0); /* 定位置（左端）に戻る */
+    opacity: 1;
+}
+
+/* 各画像の設定 */
+.gallery-container img {
+    height: 300px;
+    width: auto;
+    flex-shrink: 0; /* 画像が潰れるのを防ぐ */
+    filter: grayscale(100%);
+    transition: 0.5s;
+}
+
+.gallery-container img:hover {
+    filter: grayscale(0%);
+}
+
+/* テキストエリアの装飾をFigmaに忠実に */
+.about-details {
+    position: relative;
+    max-width: 600px; /* テキストが広がりすぎないように制限 */
+    margin: 80px auto 100px; /* 上下に余白を作り中央寄せ */
+    padding: 40px 0 0; /* ラインとの間に隙間を作る */
+}
+
+/* About詳細エリアのリンク（Let's share...）の装飾 */
+.about-details a {
+    color: white;             /* 文字色を白に */
+    text-decoration: none;    /* 標準の下線を消す */
+    border-bottom: 1px solid white; /* 代わりに細い下線を引く（お好みで） */
+    padding-bottom: 2px;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: opacity 0.3s;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* ホバー（マウスを乗せた時）の動き */
+.about-details a:hover {
+    opacity: 0.6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5); /* 線も少し薄くする */
+}
+
+.detail-text {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.5; /* 行間を広げて「読み物」としての質感を出す */
+    text-align: justify;
+    letter-spacing: 0.05em;
+}
+
+/* 左上のL字ライン */
+.detail-line-top {
+    position: absolute;
+    top: 0;
+    left: -70px; /* テキストの少し外側に配置 */
+    width: 80px;
+    height: 30px;
+    border-top: 0.5px solid var(--line-color);
+    border-left: 0.5px solid var(--line-color);
+}
+
+/* 右下のL字ライン（逆L字にする修正） */
+.detail-line-bottom {
+    position: absolute;
+    bottom: -30px;
+    right: -70px; /* テキストの少し外側に配置 */
+    width: 100px;
+    height: 30px;
+    border-bottom: 0.5px solid var(--line-color); /* 下線を引く */
+    border-right: 0.5px solid var(--line-color);  /* 右線を引く */
+    /* topとleftの指定は削除してください */
+}
+
+/* SNSアイコンのスタイル */
+.sns-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.instagram-icon {
+    color: var(--text-color); /* 文字色と同じ白に設定 */
+    font-size: 1.5rem;         /* アイコンの大きさ */
+    text-decoration: none;
+    transition: opacity 0.3s;
+    opacity: 0.8;
+}
+
+.instagram-icon:hover {
+    opacity: 0.5; /* ホバーした時に少し薄くする */
+}
+
+
+
+
+/* 画像レスポンシブ & モノトーン */
+img {
+    max-width: 100%;
+    height: auto;
+   
+}
+
+.main-visual {
+    width: 100%;
+    max-width: 500px; /* PCでの最大幅 */
+    margin: 0 auto;
+}
+
+.image-content {
+    flex: 0 0 250px; /* Aboutの画像幅を固定 */
+    height: auto;
+}
+
+/* リンクの装飾を追加 */
+.view-more {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid white;
+    padding-bottom: 3px;
+    margin-top: 20px;
+}
+
+
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-color: transparent transparent transparent var(--text-color);
+    bottom: 1px;
+    right: 0;
+        }
+
+/* ==========================================
+   レスポンシブ対応（一番下に配置）
+   ========================================== */
+@media (max-width: 768px) {
+    body::before, body::after {
+        display: none;
+    }
+
+    .section, .hero, .footer {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 80px;
+        flex-direction: column;
+    }
+
+    .vertical-text {
+        position: static;
+        transform: none;
+        writing-mode: horizontal-tb;
+        margin-bottom: 40px;
+        font-size: 1.2rem;
+    }
+
+    .nav-menu {
+        position: static;
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .nav-menu ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding-left: 15px;
+    }
+
+    
+    .flex {
+        flex-direction: column;
+        gap: 20px; /* スマホでは要素間の隙間を少し詰める（お好みで） */
+    }
+    
+    /* ★スマホ版での並べ替え設定を追加 */
+    .text-content {
+        order: 1; /* 見出しを一番上に */
+    }
+
+    .image-content {
+        order: 2; /* 写真を二番目に */
+        width: 100%; /* 横幅いっぱい使う */
+        margin-bottom: 20px; /* 本文との間に少し余白を作る */
+    }
+
+    .about-text {
+        order: 3; /* 本文テキストを三番目に */
+        /* text-content p にかかっていたスタイルを継承させるため、ここに再定義（必要に応じて） */
+        font-weight: 300; 
+        line-height: 1.8; /* スマホ版に合わせて少し狭くする */
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .image-content img {
+        flex: none;
+        width: 300px;
+        height: auto; /* 高さを自動調整 */
+        max-width: 100%; /* 横幅いっぱいまで広げる */
+        margin: 0 auto; /* 中央配置 */
+    }
+    .scroll-hint {
+        display: none; /* スマホではスクロール指示を隠すことが多いです */
+    }
+    
+    .about-details {
+        max-width: 100%; /* 横幅いっぱい使う */
+        margin: 60px 20px; /* 上下余白を詰め、左右に少し隙間を作る */
+        padding: 30px 10px;
+    }
+
+    .detail-text {
+        font-size: 0.8rem; /* 少し文字を小さくして読みやすく */
+        text-align: left; /* スマホでは両端揃えより左寄せが読みやすい */
+        line-height: 1.8;
+    }
+
+    /* L字ラインをスマホ用にコンパクトにする */
+    .detail-line-top {
+        left: -10px; /* 位置を内側へ */
+        width: 40px;  /* 短くする */
+        height: 20px;
+    }
+
+    .detail-line-bottom {
+        right: -10px; /* 位置を内側へ */
+        width: 60px;   /* 短くする */
+        height: 20px;
+        bottom: -20px;
+    }
+
+    
+
+    .footer { padding-left:  20px; }
+    }
+
+
+ </style>
+<body>
+
+    <header class="hero">
+        <div class="side-bar left">
+            <p class="vertical-text">Kahori Yotsumoto Portfolio.</p>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">Home.</a></li>
+                <li><a href="About.html">About.</a></li>
+                <li><a href="portfolio.html">Portfolio.</a></li>
+                <li><a href="contact.html">Contact.</a></li>
+            </ul>
+        </nav>
+
+        <section id="about" class="section">
+    <div class="container flex">
+        <div class="text-content">
+            <h2>About.</h2>
+            <div class="sns-links">
+                <a href="https://www.instagram.com/___04_2/" target="_blank" rel="noopener noreferrer" class="instagram-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+        
+        <p class="about-text">1997年生まれ。鹿児島県鹿児島市出身。高校卒業後、東京の設計事務所にて住宅図面制作に従事。<br>→地元鹿児島に帰り転職。住宅雑誌の営業として従事。退職後、「学生時代のデザインをもう一度やりたい！」と思い学校に通う。Webデザイナーを志望し、Web業界へ転職活動中です。</p>
+
+        <div class="image-content">
+            <img src="photos/C1783AE2-588D-4A8B-B9CC-98B9CAC8F65B.JPG" alt="Profile">
+        </div>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </div>
+</section>
+    </header>
+
+    <div class="about-gallery">
+    <div class="gallery-container">
+        <img src="photos/IMG_3955.jpg" alt="風景1">
+        <img src="photos/IMG_2222.jpg" alt="風景2">
+        <img src="photos/IMG_3489.jpg" alt="風景3">
+        <img src="photos/IMG_2526.jpg" alt="風景4">
+        <img src="photos/IMG_1692.jpg" alt="風景5">
+        <img src="photos/IMG_8553.jpg" alt="風景6">
+        <img src="photos/IMG_8867.jpg" alt="風景7">
+        <img src="photos/IMG_5440.jpg" alt="風景8">
+        <img src="photos/IMG_3017.jpg" alt="風景9">
+        <img src="photos/IMG_3071.jpg" alt="風景10">
+        <img src="photos/IMG_2823.jpg" alt="風景11">
+        <img src="photos/IMG_8528.jpg" alt="風景12">
+    </div>
+
+    <div class="about-details">
+        <div class="detail-line-top"></div>
+        <p class="detail-text">
+            　趣味は写真撮影です。日常の何気ない瞬間や、光の移ろいを切り取ることに喜びを感じます。
+構図や色彩へのこだわりは、デザイン（または制作物）のレイアウトや配色を考える際の良い刺激になっています。
+大切な思い出を形に残すときのような丁寧な気持ちで、一つひとつの仕事にも取り組んでいきたいと思っています。
+        </p>
+        <div class="detail-line-bottom"></div>
+        <a href="file:///Users/yotsumotokahori/Desktop/pf/png/index.html">Let's share our daily lives.</a>
+    </div>
+</div>
+
+    
+
+    
+
+    <footer class="footer">
+        <nav class="footer-nav">
+            <a href="index.html">Home.</a>
+            <a href="About.html">About.</a>
+            <a href="portfolio.html">Portfolio.</a>
+            <a href="contact.html">Contact.</a>
+        </nav>
+        <p class="privacy">プライバシーポリシー</p>
+        <p class="copyright">&copy; 2026 Kahori Yotsumoto.</p>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const gallery = document.querySelector('.gallery-container');
+
+    // 監視の設定
+    const observerOptions = {
+        root: null,
+        threshold: 0.1 
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // クラスを付けてアニメーション開始
+                entry.target.classList.add('is-shown');
+                // 一度動いたら監視を解除
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    if (gallery) {
+        observer.observe(gallery);
+    }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    const gallery = document.querySelector('.gallery-container');
+
+    const observerOptions = {
+        root: null,
+        threshold: 0.2 // 20%見えたらアニメーション開始
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-shown');
+                // アニメーションは一度だけで良いので監視を解除
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    if (gallery) {
+        observer.observe(gallery);
+    }
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Date Capture | Editorial v2</title>
+    
+    
+    <!-- スタイルシート -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 
+      【重要：使用ライブラリ html2canvas】
+      URL: https://html2canvas.hertzen.com/
+      DOM要素をCanvas経由で画像化するためのライブラリです。
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- 
+      【重要：使用ライブラリ Exif-js】
+      URL: https://github.com/exif-js/exif-js
+      画像から撮影日時（Exif）を取得するためのライブラリです。
+      自分で撮った写真を背景にした際に、撮影時間を自動反映できます。
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+</head>
+<body>
+
+    <!-- iPhoneを模したプレビュー用コンテナ -->
+    <div class="phone-mockup">
+        <!-- 壁紙画像が表示されるエリア（JSでランダムに切り替え） -->
+        <div id="wallpaper-bg" class="wallpaper"></div>
+
+        <!-- 
+          【レイアウト素材の基本構造】
+          以下の 各div が「月」「日」「曜日」「時間」のパーツです。
+          HTMLの順番を入れ替えたり、CSSで位置を個別に指定してデザインを調整できます。
+        -->
+        <div id="target-div" class="">
+            <!-- 月 (Month): script.js の monthNames から文字が入ります -->
+            <!-- <div id="display-month" class="month">JAN</div>
+            <div class="separator-line"></div> -->
+            
+            <!-- 日付と曜日のコンテナ -->
+            <div id="main-group" class="date-group">
+                <!-- 日 (Day): 今日の日付が入ります -->
+                <div id="display-date" class="date">01</div>
+                
+                <div id="sub-group" class="month-week">
+                    <!-- 曜日 (Weekday): script.js の weekdayNames から文字が入ります -->
+                    <span id="display-weekday" class="weekday">MON</span>
+                </div>
+            </div>
+
+            <!-- 時間 (Time): 現在時刻が入ります -->
+            <div id="time-group" class="time-container">
+                <div id="display-time" class="time">00:00</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ui-container">
+        <button id="copy-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            COPY AS TRANSPARENT PNG
+        </button>
+        <button id="refresh-btn">Change Vibe</button>
+        <div id="status-msg">
+            REFRESH OR CLICK TO CHANGE VIBE
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
